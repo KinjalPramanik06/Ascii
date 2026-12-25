@@ -104,6 +104,13 @@ body:has(#welcome:not([hidden])) #bar{display:none}
 .drip{position:absolute;top:8px;border-radius:50%;background:#fff;box-shadow:0 0 6px #cfe4ff;opacity:0;pointer-events:none;animation:drip linear infinite}
 @keyframes drip{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),72px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.drip{display:none}}
+@media (max-aspect-ratio:1/1) and (max-height:760px){
+ #welcome{gap:2px}
+ #welcome h1{font-size:30px;margin-bottom:0}
+ #welcome p{font-size:12.5px;line-height:1.35}
+ #welcome .button{margin-top:48px;padding:12px 28px}
+ .snowman{width:46px;height:51px;margin-left:-23px}
+}
 </style></head><body>
 <canvas id="portrait" aria-label="Animated ASCII art"></canvas>
 <canvas id="tree" aria-label="Rotating ASCII Christmas tree with Santa and Merry Christmas" role="img"></canvas>
@@ -1345,7 +1352,7 @@ function size(){
  wel.style.paddingBottom=wide?"0px":"calc(58px + env(safe-area-inset-bottom,0px))";
  TK=Math.min(W*.95,620,H*(wide?.95:1.2))/360;TY=58;
  const top=TY+62*TK,room=wide?H-58:Math.max(200,wel.querySelector("h1").getBoundingClientRect().top-12),cw=wide?W/2:W;
- S=Math.max(.3,Math.min(cw/316,(room-top)/366));ox=cw/2-180*S;oy=top+(room-top-366*S)/2-90*S;
+ S=Math.max(.3,Math.min(cw/316,(room-top)/438));ox=cw/2-180*S;oy=top+(room-top-438*S)/2-18*S; // 72 extra units above the star: Santa's flight lane
  sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#050a24");sky.addColorStop(.55,"#101c4e");sky.addColorStop(1,"#060b22");
 }
 const put=(ch,X,Y,c,a,s)=>{g.globalAlpha=cl(a);g.fillStyle=c;g.font="bold "+s+"px 'Courier New',monospace";g.fillText(ch,X,Y)};
@@ -1404,7 +1411,7 @@ function draw(now){
  });
  const sk=calm?.5:t/8; // tree's clock: one left-to-right crossing per full turn
  if(sk>0&&sk<1){
-  const span=W/S+300,sx=-ox/S-130+sk*span,sy=(TY+62*TK-oy)/S+22-Math.sin(sk*Math.PI)*10;
+  const span=W/S+300,sx=-ox/S-130+sk*span,sy=70-Math.sin(sk*Math.PI)*10;
   for(let i=1;i<16;i++)put("✦",sx-48-i*8,sy+10+Math.sin(i+t*8)*4,"#ffd978",1-i/16,9);
   g.save();g.translate(sx,sy);g.rotate(-Math.cos(sk*Math.PI)*.12);g.scale(.78,.78);sleigh(now/1000,1);g.restore();
  }
